@@ -1,0 +1,39 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <form method="post">
+        <label>Date</label>
+        <input asp-for="LookupDate" type="date" />
+        <button>Submit</button>
+    </form>
+    <hr />
+    <h4>Lookup Date : @Model.LookupDate</h4>
+    <h4>Intensity : @Model.Intensity</h4>
+    <h4>Intensity Value: @Model.IntensityValue</h4>
+
+    <hr />
+
+    <table>
+        <tr>
+            <th>Lookup Date</th>
+            <th>Intensity</th>
+            <th>Intensity Value</th>
+            <th>Created At</th>
+        </tr>
+
+        @foreach (var item in Model.History)
+        {
+            <tr>
+                <td>@item.LookUp</td>
+                <td>@item.Intensity</td>
+                <td>@item.IntensityValue</td>
+                <td>@item.CreatedAt</td>
+            </tr>
+        }
+    </table>
+</div>
